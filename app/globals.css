@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Tryb ciemny sterowany klasą `.dark` na <html> (next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand blue (zgodny z dotychczasową paletą Chakra blue.*) */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  /* Akcent (dotychczasowy przycisk „Wesprzyj") */
+  --color-accent: #e11d48;
+  --color-accent-dark: #be123c;
+
+  --font-sans: var(--font-montserrat);
+  --font-heading: var(--font-open-sans);
+
+  --radius-xl2: 1.25rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --muted: #64748b;
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), var(--font-sans), sans-serif;
+}
+
+/* Ładny fokus dla dostępności */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Klikalne elementy — wskaźnik dłoni (Tailwind v4 nie ustawia go domyślnie) */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+label:has(> input[type="radio"]),
+label:has(> input[type="checkbox"]),
+summary {
+  cursor: pointer;
+}
+
