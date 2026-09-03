@@ -28,12 +28,8 @@ export default function Hero() {
         Fundacja Everest — pomagamy dzieciom i ich rodzinom wejść na własny szczyt
       </h1>
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-24 text-center text-white sm:pb-32">
-        <p className="mx-auto max-w-2xl text-lg font-semibold text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.9),0_4px_20px_rgba(0,0,0,0.7)] sm:text-xl">
-          Wspieramy dzieci i ich rodziny w codziennej walce. Twoje wsparcie —
-          jednorazowe albo co miesiąc — daje im siłę, by iść dalej.
-        </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-4 text-center text-white sm:pb-6">
+        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button asChild variant="accent" size="lg">
             <Link href="/#wesprzyj">
               <HeartHandshake className="size-5" />
