@@ -195,7 +195,7 @@ export default function Navigation({ children }) {
                   target="_blank"
                   color={"gray.800"}
                 >
-                  Raport Bieg Firmowy 2025
+                  Raport z działań 2025
                 </MenuItem>
               </MenuList>
             </Menu>
@@ -253,7 +253,7 @@ export default function Navigation({ children }) {
                 textTransform={"uppercase"}
                 letterSpacing={1}
               >
-                Raport Bieg Firmowy 2025
+                Raport z działań 2025
               </Link>
             </Stack>
           </Box>
