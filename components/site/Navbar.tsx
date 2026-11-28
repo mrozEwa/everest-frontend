@@ -19,7 +19,7 @@ const links = [
 
 const biegi = [
   { label: "Bieg Firmowy", href: "https://biegfirmowy.pl" },
-  { label: "Raport Bieg Firmowy 2025", href: "/raport-bieg-firmowy-2025.pdf" },
+  { label: "Raport z działań 2025", href: "/raport-bieg-firmowy-2025.pdf" },
 ];
 
 export default function Navbar() {
