@@ -191,11 +191,11 @@ export default function Navigation({ children }) {
                 </MenuItem>
                 <MenuItem
                   as={"a"}
-                  href={"https://biegfirmowy.pl/nocny-bieg-firmowy"}
+                  href={"/raport-bieg-firmowy-2025.pdf"}
                   target="_blank"
                   color={"gray.800"}
                 >
-                  Nocny Bieg Firmowy
+                  Raport Bieg Firmowy 2025
                 </MenuItem>
               </MenuList>
             </Menu>
@@ -247,13 +247,13 @@ export default function Navigation({ children }) {
                 as={"a"}
                 pl={2}
                 onClick={onClose}
-                href={"https://biegfirmowy.pl/nocny-bieg-firmowy"}
+                href={"/raport-bieg-firmowy-2025.pdf"}
                 target="_blank"
                 color="white"
                 textTransform={"uppercase"}
                 letterSpacing={1}
               >
-                Nocny Bieg Firmowy
+                Raport Bieg Firmowy 2025
               </Link>
             </Stack>
           </Box>
