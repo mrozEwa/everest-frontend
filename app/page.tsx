@@ -2,6 +2,7 @@ import Link from "next/link";
 import Hero from "@/components/site/Hero";
 import NewsSlider from "@/components/site/NewsSlider";
 import WaysToHelp from "@/components/site/WaysToHelp";
+import ProtegeCard from "@/components/site/ProtegeCard";
 import SupportForm from "@/components/support/SupportForm";
 import { getNews, getProteges } from "@/lib/contentful";
 import {
@@ -9,7 +10,6 @@ import {
   Coins,
   Footprints,
   Sparkles,
-  Receipt,
   ArrowRight,
 } from "lucide-react";
 
@@ -102,6 +102,31 @@ export default async function Home() {
         <WaysToHelp />
       </section>
 
+      {/* Podopieczni */}
+      {proteges.length > 0 && (
+        <section className="bg-brand-50/40 dark:bg-slate-900/40 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-12 flex flex-col items-center justify-between gap-4 sm:flex-row">
+              <h2 className="font-heading text-3xl font-bold text-brand-900 dark:text-slate-100 sm:text-4xl">
+                Poznaj naszych podopiecznych
+              </h2>
+              <Link
+                href="/podopieczni"
+                className="inline-flex items-center gap-1 font-semibold text-brand-700 dark:text-brand-300 hover:text-brand-500"
+              >
+                Zobacz wszystkich
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {proteges.slice(0, 4).map((p) => (
+                <ProtegeCard key={p.id} p={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Sekcja wsparcia */}
       <section
         id="wesprzyj"
@@ -137,32 +162,6 @@ export default async function Home() {
           </div>
 
           <SupportForm proteges={protegeOptions} />
-        </div>
-      </section>
-
-      {/* 1,5% podatku / KRS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-6 rounded-xl2 border border-brand-100 dark:border-slate-800 bg-brand-50/50 dark:bg-slate-800/50 p-10 text-center sm:flex-row sm:text-left">
-          <div className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
-            <Receipt className="size-8" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-heading text-2xl font-bold text-brand-900 dark:text-slate-100">
-              Przekaż 1,5% podatku
-            </h3>
-            <p className="mt-2 text-slate-600 dark:text-slate-300">
-              Rozliczając PIT, wpisz nasz numer KRS. To nic nie kosztuje, a dla
-              nas znaczy bardzo wiele.
-            </p>
-          </div>
-          <div className="rounded-xl bg-white dark:bg-slate-900 px-6 py-4 shadow-sm ring-1 ring-brand-100 dark:ring-slate-800">
-            <div className="text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500">
-              KRS
-            </div>
-            <div className="font-heading text-2xl font-bold tracking-wider text-brand-900 dark:text-slate-100">
-              0000443682
-            </div>
-          </div>
         </div>
       </section>
     </>

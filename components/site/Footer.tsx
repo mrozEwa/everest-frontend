@@ -56,6 +56,20 @@ export default function Footer() {
               <MapPin className="size-4 shrink-0 text-brand-300" />
               <span>ul. Wielka 67, 53-340 Wrocław</span>
             </li>
+            <li className="flex items-center gap-2">
+              {/* lucide-react 1.x has no brand icons */}
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 fill-brand-300">
+                <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z" />
+              </svg>
+              <a
+                href="https://www.facebook.com/profile.php?id=61580904391521"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                Facebook
+              </a>
+            </li>
           </ul>
         </div>
       </div>

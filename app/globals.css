@@ -21,8 +21,8 @@
   --color-accent: #e11d48;
   --color-accent-dark: #be123c;
 
-  --font-sans: var(--font-montserrat);
-  --font-heading: var(--font-open-sans);
+  --font-sans: var(--font-open-sans);
+  --font-heading: var(--font-montserrat);
 
   --radius-xl2: 1.25rem;
 }

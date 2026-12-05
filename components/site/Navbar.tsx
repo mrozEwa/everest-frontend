@@ -37,15 +37,20 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Zamykanie rozwijanego menu Bieg Firmowy po kliknięciu poza nim.
+  // Zamykanie rozwijanego menu Bieg Firmowy po kliknięciu poza nim lub klawiszem Esc.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (biegRef.current && !biegRef.current.contains(e.target as Node)) {
         setBiegOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setBiegOpen(false);
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const solid = scrolled || !onHero || open;

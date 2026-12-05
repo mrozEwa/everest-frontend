@@ -46,7 +46,7 @@ export default function Hero() {
       </div>
 
       {/* Delikatne przejście do sekcji poniżej */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white dark:from-[#0b1120] to-transparent" aria-hidden />
     </section>
   );
 }
