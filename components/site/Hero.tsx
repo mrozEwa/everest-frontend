@@ -28,7 +28,7 @@ export default function Hero() {
         Fundacja Everest — pomagamy dzieciom i ich rodzinom wejść na własny szczyt
       </h1>
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-4 text-center text-white sm:pb-6">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-10 text-center text-white sm:pb-6">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button asChild variant="accent" size="lg">
             <Link href="/#wesprzyj">
@@ -46,7 +46,7 @@ export default function Hero() {
       </div>
 
       {/* Delikatne przejście do sekcji poniżej */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white dark:from-[#0b1120] to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t sm:h-24 from-white dark:from-[#0b1120] to-transparent" aria-hidden />
     </section>
   );
 }

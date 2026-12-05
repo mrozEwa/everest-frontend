@@ -2,6 +2,7 @@ import { Mail, MapPin, Landmark, HeartHandshake } from "lucide-react";
 import Link from "next/link";
 import PageHeader from "@/components/site/PageHeader";
 import ContactForm from "@/components/site/ContactForm";
+import CopyButton from "@/components/site/CopyButton";
 import { Button } from "@/components/ui/button";
 
 export const metadata = { title: "Kontakt — Fundacja Everest" };
@@ -46,8 +47,9 @@ export default function KontaktPage() {
                   Numer konta
                 </h2>
               </div>
-              <p className="mt-4 rounded-lg bg-brand-50 dark:bg-slate-800 px-4 py-3 font-mono text-brand-800 dark:text-slate-200">
+              <p className="mt-4 flex items-center justify-between gap-2 rounded-lg bg-brand-50 dark:bg-slate-800 py-2 pl-4 pr-2 font-mono text-brand-800 dark:text-slate-200">
                 41 1140 1140 0000 3822 7400 1006
+                <CopyButton text="41 1140 1140 0000 3822 7400 1006" />
               </p>
               <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
                 Z dopiskiem: na leczenie i rehabilitację podopiecznego (imię i

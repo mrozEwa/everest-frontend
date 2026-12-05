@@ -8,6 +8,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import CopyButton from "@/components/site/CopyButton";
 
 const VOLUNTEER_FORM =
   "https://docs.google.com/forms/d/e/1FAIpQLSec4AoAjCwynf77AGoQjJpCKKfGTzmnA2U4ULNSyuuF90pH4g/viewform";
@@ -59,8 +60,9 @@ export default function WaysToHelp() {
             </h3>
             <p className="mt-3 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">{c.text}</p>
             {c.note && (
-              <p className="mt-4 rounded-lg bg-brand-50 dark:bg-slate-800 px-3 py-2 font-mono text-sm tracking-wide text-brand-800 dark:text-slate-200">
+              <p className="mt-4 flex items-center justify-between gap-2 rounded-lg bg-brand-50 dark:bg-slate-800 py-1 pl-3 pr-1 font-mono text-sm tracking-wide text-brand-800 dark:text-slate-200">
                 {c.note}
+                <CopyButton text={c.note} />
               </p>
             )}
             <div className="mt-6">
