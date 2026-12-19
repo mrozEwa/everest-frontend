@@ -17,22 +17,32 @@ export default function ContactForm() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
+    // FormSubmit (jak na poprzedniej stronie) — działa bez kluczy API.
     const payload = {
       name: data.get("name"),
       email: data.get("email"),
       message: data.get("message"),
-      company: data.get("company"), // honeypot
+      _honey: data.get("company"), // honeypot: FormSubmit odrzuca wypełnione
+      _subject: "Nowa wiadomość ze strony",
+      _template: "table",
+      _captcha: "false",
     };
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const res = await fetch(
+        "https://formsubmit.co/ajax/ewa@fundacjaeverest.pl",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
       const json = await res.json();
-      if (!res.ok) {
-        throw new Error(json.error ?? "Nie udało się wysłać wiadomości.");
+      if (!res.ok || String(json.success) !== "true") {
+        throw new Error("Nie udało się wysłać wiadomości.");
       }
       setStatus("ok");
       form.reset();
