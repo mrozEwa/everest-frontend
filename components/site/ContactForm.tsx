@@ -16,32 +16,17 @@ export default function ContactForm() {
     setError(null);
 
     const form = e.currentTarget;
-    const data = new FormData(form);
-    // FormSubmit (jak na poprzedniej stronie) — działa bez kluczy API.
-    const payload = {
-      name: data.get("name"),
-      email: data.get("email"),
-      message: data.get("message"),
-      _honey: data.get("company"), // honeypot: FormSubmit odrzuca wypełnione
-      _subject: "Nowa wiadomość ze strony",
-      _template: "table",
-      _captcha: "false",
-    };
 
     try {
-      const res = await fetch(
-        "https://formsubmit.co/ajax/ewa@fundacjaeverest.pl",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
-      const json = await res.json();
-      if (!res.ok || String(json.success) !== "true") {
+      // Netlify Forms: POST do statycznego public/__forms.html, który definiuje formularz „kontakt”.
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(
+          new FormData(form) as unknown as Record<string, string>
+        ).toString(),
+      });
+      if (!res.ok) {
         throw new Error("Nie udało się wysłać wiadomości.");
       }
       setStatus("ok");
@@ -88,6 +73,8 @@ export default function ContactForm() {
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <input type="hidden" name="form-name" value="kontakt" />
+        <input type="hidden" name="subject" value="Nowa wiadomość ze strony" />
         {/* Honeypot — ukryte pole; boty je wypełnią, ludzie nie */}
         <input
           type="text"

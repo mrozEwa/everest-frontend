@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Netlify Forms wykrywa formularze tylko w statycznym HTML; React wysyła do tego pliku (components/site/ContactForm.tsx). -->
+<html lang="pl">
+  <body>
+    <form name="kontakt" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="hidden" name="form-name" value="kontakt" />
+      <input type="hidden" name="subject" />
+      <input type="text" name="company" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
