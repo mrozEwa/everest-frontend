@@ -10,9 +10,6 @@ import {
 import { Button } from "@/components/ui/button";
 import CopyButton from "@/components/site/CopyButton";
 
-const VOLUNTEER_FORM =
-  "https://docs.google.com/forms/d/e/1FAIpQLSec4AoAjCwynf77AGoQjJpCKKfGTzmnA2U4ULNSyuuF90pH4g/viewform";
-
 const cards = [
   {
     icon: HeartHandshake,
@@ -31,8 +28,8 @@ const cards = [
   {
     icon: HandHeart,
     title: "Zostań wolontariuszem",
-    text: "Spędź kilka dni na turnusie wytchnieniowym, towarzysząc dzieciom i dorosłym z niepełnosprawnością i tworząc atmosferę akceptacji.",
-    cta: { label: "Zgłoś się", href: VOLUNTEER_FORM, external: true },
+    text: "Twórz z nami Bieg Firmowy. Dołącz do wolontariuszy Biegu Firmowego i miej swój udział w pomaganiu! Zapisz się, pisząc na adres:",
+    note: "wolontariat@biegfirmowy.pl",
   },
 ];
 
@@ -65,23 +62,25 @@ export default function WaysToHelp() {
                 <CopyButton text={c.note} />
               </p>
             )}
-            <div className="mt-6">
-              {c.cta.external ? (
-                <Button asChild variant={c.accent ? "accent" : "ghost"} size="sm">
-                  <a href={c.cta.href} target="_blank" rel="noopener noreferrer">
-                    {c.cta.label}
-                    <ArrowUpRight className="size-4" />
-                  </a>
-                </Button>
-              ) : (
-                <Button asChild variant={c.accent ? "accent" : "ghost"} size="sm">
-                  <Link href={c.cta.href}>
-                    {c.cta.label}
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-              )}
-            </div>
+            {c.cta && (
+              <div className="mt-6">
+                {c.cta.external ? (
+                  <Button asChild variant={c.accent ? "accent" : "ghost"} size="sm">
+                    <a href={c.cta.href} target="_blank" rel="noopener noreferrer">
+                      {c.cta.label}
+                      <ArrowUpRight className="size-4" />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild variant={c.accent ? "accent" : "ghost"} size="sm">
+                    <Link href={c.cta.href}>
+                      {c.cta.label}
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>
